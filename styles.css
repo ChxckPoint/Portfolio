@@ -124,3 +124,24 @@ dialog .playerPhoto{aspect-ratio:1.6}
 
 
 .badgePhoto,.canePhoto{object-fit:cover;object-position:center}.galleryPreview{display:block}.galleryMain[src$="digital-id-board.jpeg"]{object-fit:contain}.galleryThumbs button{min-width:125px}.qrAddress{overflow-wrap:anywhere;text-align:center;margin:12px auto}.qrImage{image-rendering:pixelated;max-width:100%;height:auto}.copy .btn{margin-top:8px}.galleryMain:is(video){max-height:360px;aspect-ratio:4/3}.galleryThumbs button img{flex-shrink:0}
+
+  #model-toggle {
+    display: inline-block;
+    position: relative;
+    z-index: 2;
+    padding: 10px 18px;
+    border: 1px solid var(--a);
+    border-radius: 8px;
+    color: var(--a);
+    margin-bottom: 12px;
+  }
+
+  .model {
+    pointer-events: none;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .model.is-interacting {
+    pointer-events: auto;
+    touch-action: none;
+  }

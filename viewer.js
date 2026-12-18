@@ -53,3 +53,15 @@ $('#less').onclick=()=>{zoom=Math.max(.55,zoom/1.23);schedule()}
 $('#spin').onclick=()=>{zoom=1;theta=.54;tilt=.97;$('#explode').click()}
 new ResizeObserver(schedule).observe(canvas)
 fetch('badge.bin').then(r=>r.arrayBuffer()).then(data=>{mesh=new Int16Array(data);schedule()})
+
+const modelToggle = document.getElementById("model-toggle");
+
+modelToggle.addEventListener("click", () => {
+  const active = canvas.classList.toggle("is-interacting");
+
+  modelToggle.textContent = active
+    ? "Done interacting"
+    : "Interact with model";
+
+  modelToggle.setAttribute("aria-pressed", String(active));
+});
