@@ -807,3 +807,12 @@ footer {
   }
 
 }
+
+.brand {
+  color: var(--a);
+}
+
+.brand svg {
+  width: 96px;
+  height: auto;
+}
