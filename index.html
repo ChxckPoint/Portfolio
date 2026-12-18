@@ -1,31 +1,181 @@
-<!doctype html>
-<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Matthew Archer • Engineering Portfolio</title>
-<link rel="stylesheet" href="styles.css">
-<header><a href="#" class=brand><svg width="34" height="30" viewBox="0 0 36 30"><path d="M0 16H7L12 4L19 26L25 10L28 16H36" fill="none" stroke="#64f6ce" stroke-width="3" stroke-linejoin="round"/></svg>MA</a>
-<nav><a href="#projects">Projects</a><a href="#about">About</a><button class=qr id=share><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h5v4M10 14v2M15 9v1"/></svg>QR code</button>
-</nav>
-</header>
-<main><div class=hero><div class=intro><div class=label>Electrical engineering student</div><h1>Matthew<br>Archer<span>.</span></h1><p>I build embedded systems, from the digital ID on my badge to wireless telemetry for a solar race boat.</p><div class=actions><a class=btn href="#projects">Explore projects</a><button class="btn outline" id=badge>Inside the ID</button></div></div>
-<div class=stage><button id="model-toggle" aria-pressed="false">
-  Interact with model
-</button><canvas class=model aria-label="Digital ID enclosure. Drag to rotate the three CAD parts."></canvas><div class=parts><button aria-pressed=true>All parts</button><button aria-pressed=false>Front cover</button><button aria-pressed=false>Breadboard</button><button aria-pressed=false>Back cover</button></div><div class=switch><button aria-pressed=true id=explode>Exploded</button><button aria-pressed=false id=assemble>Assembled</button><button id=less aria-label="Zoom out">−</button><button id=more aria-label="Zoom in">+</button><button id=spin aria-label="Reset view">Reset</button></div></div></div>
-<section id=projects><div class=row><h2>Selected projects</h2><div class=switch id=filters><button aria-pressed=true>All</button><button aria-pressed=false>Personal</button><button aria-pressed=false>Team</button></div></div><div class=cards></div>
-</section>
-<section id=about><h2>About me</h2><p>I'm Matthew, an electrical engineering student at Sierra College. I got my start repairing and modifying retro consoles. These days I design enclosures, solder boards, and write firmware. As co-president of the Physics & Engineering Club, I also teach soldering workshops and help students build their first FPV drones.</p>
-</section>
-</main>
-<footer>© Matthew Archer<a href="#">Back to top</a>
-</footer>
-<dialog><button class=close aria-label="Close">×</button><div id=detail></div>
-</dialog>
-<script src="site-settings.js">
-</script>
-<script src="qr.js">
-</script>
-<script src="projects.js">
-</script>
-<script src="portfolio.js">
-</script>
-<script src="viewer.js">
-</script>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Matthew Archer • Engineering Portfolio</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+
+        <a href="#" class="brand">
+            <svg width="34" height="30" viewBox="0 0 36 30">
+                <path d="M0 16H7L12 4L19 26L25 10L28 16H36" fill="none" stroke="#64f6ce" stroke-width="3"
+                    stroke-linejoin="round" />
+            </svg>
+            MA
+        </a>
+
+        <nav>
+            <a href="#projects">Projects</a>
+            <a href="#about">About</a>
+
+            <button class="qr" id="share">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h5v4M10 14v2M15 9v1" />
+                </svg>
+                QR code
+            </button>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- Homepage introduction -->
+        <div class="hero">
+
+            <div class="intro">
+
+                <div class="label">
+                    Electrical engineering student
+                </div>
+
+                <h1>
+                    Matthew<br>
+                    Archer<span>.</span>
+                </h1>
+
+                <p>
+                    I build embedded systems, from the digital ID on
+                    my badge to wireless telemetry for a solar race boat.
+                </p>
+
+                <div class="actions">
+                    <a class="btn" href="#projects">
+                        Explore projects
+                    </a>
+
+                    <button class="btn outline" id="badge">
+                        Inside the ID
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- Interactive CAD viewer -->
+            <div class="stage">
+
+                <canvas 
+                    class="model"
+                    aria-label="3D model of a digital ID badge"
+                ></canvas>
+
+                <button id="model-toggle" aria-pressed="false">
+                    Interact with model
+                </button>
+
+                <div class="switch">
+                    <button aria-pressed="true" id="explode">Exploded</button>
+                    <button aria-pressed="false" id="assemble">Assembled</button>
+                    <button id="spin">Reset</button>
+                </div>
+
+                <details class="model-options">
+                    <summary>More controls</summary>
+
+                    <div class="parts">
+                        <button aria-pressed="true">All parts</button>
+                        <button aria-pressed="false">Front cover</button>
+                        <button aria-pressed="false">Breadboard</button>
+                        <button aria-pressed="false">Back cover</button>
+                    </div>
+
+                    <div class="switch">
+                        <button id="less">−</button>
+                        <button id="more">+</button>
+                    </div>
+                </details>
+
+            </div>
+
+        </div>
+
+        <!-- Project portfolio -->
+        <section id="projects">
+
+            <div class="row">
+
+                <h2>Selected projects</h2>
+
+                <div class="switch" id="filters">
+
+                    <button aria-pressed="true">All</button>
+                    <button aria-pressed="false">Personal</button>
+                    <button aria-pressed="false">Team</button>
+
+                </div>
+
+            </div>
+
+            <!-- Project cards are generated by portfolio.js -->
+            <div class="cards"></div>
+
+        </section>
+
+
+        <!-- About me -->
+        <section id="about">
+
+            <h2>About me</h2>
+
+            <p>
+                I'm Matthew, an electrical engineering student at
+                Sierra College. I got my start repairing and
+                modifying retro consoles.
+
+                These days I design enclosures, solder boards,
+                and write firmware. As co-president of the
+                Physics &amp; Engineering Club, I also teach
+                soldering workshops and help students build
+                their first FPV drones.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        © Matthew Archer
+        <a href="#">Back to top</a>
+    </footer>
+
+
+    <!-- Project detail popup -->
+    <dialog>
+        <button class="close" aria-label="Close">×</button>
+        <div id="detail"></div>
+    </dialog>
+
+
+    <!-- JavaScript files -->
+    <script src="site-settings.js"></script>
+    <script src="qr.js"></script>
+    <script src="projects.js"></script>
+    <script src="portfolio.js"></script>
+    <script src="viewer.js"></script>
+
+</body>
+
 </html>
